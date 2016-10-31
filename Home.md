@@ -57,8 +57,61 @@ Finally all the tasks need to have an estimate, something like below:
 The file **~/.todo.actions.d/wp/allocations.conf** contains the allocations for each task group. Each line should be <task group>:<time allocated in minutes>. In our example, it looks like below:
 
     $ cat ~/.todo.actions.d/wp/allocations.conf
-    +office +project:90
-    +office +learning:60
+    +office +project:180
+    +office +learning:90
     +personal +problemsolving:90
 
 The above says we want to allocate 90 minutes for "+office +project", 60 minutes for "+office +learning" and 90 minutes for "+personal +problemsolving".
+
+The allocated time can be seen by using **todo.sh wp alloc** command.
+
+    $ todo.sh wp alloc
+    +office +learning:90 mins (1.5 hrs)
+    +office +project:180 mins (3.0 hrs)
+    +personal +problemsolving:90 mins (1.5 hrs)
+
+### Seeing what's left for the week
+
+Now that we have allocations for the week, and each task have estimates, the addon can now suggest what needs to be completed for the week to complete allocated time. Prioritize the tasks and the addon can suggest tasks according to task priorities. Let's suppose the tasks look like below after assigning priorities:
+
+    01 (A) design X +office +project est:45
+    04 (A) design Y +office +project est:90
+    08 (A) learn Q +office +learning est:30
+    10 (A) solve L +personal +problemsolving est:45
+    11 (A) solve M +personal +problemsolving est:45
+    09 (B) learn R +office +learning est:30
+    12 (B) solve N +personal +problemsolving est:45
+    13 (B) solve O +personal +problemsolving est:45
+    02 (B) write code for X +office +project est:30
+    03 (B) write test cases for X +office +project est:30
+    07 (C) learn P +office +learning est:30
+    05 (C) write code for Y +office +project est:120
+    06 (C) write test cases for Y +office +project est:120
+
+Now **todo.sh wp ls** command can suggest tasks to be completed for this week:
+
+    $ todo.sh wp ls
+    +office +project
+    1 (A) design X +office +project est:45
+    4 (A) design Y +office +project est:90
+    2 (B) write code for X +office +project est:30
+    
+    +office +learning
+    8 (A) learn Q +office +learning est:30
+    9 (B) learn R +office +learning est:30
+    7 (C) learn P +office +learning est:30
+    
+    +personal +problemsolving
+    10 (A) solve L +personal +problemsolving est:45
+    11 (A) solve M +personal +problemsolving est:45
+
+### Completing the task
+
+Our estimates might not be correct and each task might take more time or less time. This can be accommodated into the tool by providing the correct amount of time taken for each task after it is done. The actual time taken for the task is recorded using the **min:** tag. A completed task in done.txt should look like below
+
+    x 2016-10-31 design X +office +project est:45 min:60
+
+This says that the task had estimate of 45 mins, but actually took 60 mins. This actual time is later taken into account while showing the tasks left, instead of taking the estimate.
+
+The actual time taken can be either filled in manually while completing the task OR you can use the [donow addon](https://github.com/ginatrapani/todo.txt-cli/wiki/Todo.sh-Add-on-Directory#donow--activity-time-tracker). **donow** addon lets you start the task by doing **todo.sh donow <task num>** and then stop it when you are done with the task. The time taken is recorded in the task with **min:** tag and this can be repeated any number of times. I personally prefer the donow addon to track the actual time.
+
