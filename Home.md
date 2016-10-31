@@ -105,6 +105,14 @@ Now **todo.sh wp ls** command can suggest tasks to be completed for this week:
     10 (A) solve L +personal +problemsolving est:45
     11 (A) solve M +personal +problemsolving est:45
 
+**ls** command can be run on each individual task group as well.
+
+    $ todo.sh wp ls "+office +project"
+    +office +project
+    1 (A) design X +office +project est:45
+    4 (A) design Y +office +project est:90
+    2 (B) write code for X +office +project est:30
+
 ### Completing the task
 
 Our estimates might not be correct and each task might take more time or less time. This can be accommodated into the tool by providing the correct amount of time taken for each task after it is done. The actual time taken for the task is recorded using the **min:** tag. A completed task in done.txt should look like below
@@ -113,5 +121,98 @@ Our estimates might not be correct and each task might take more time or less ti
 
 This says that the task had estimate of 45 mins, but actually took 60 mins. This actual time is later taken into account while showing the tasks left, instead of taking the estimate.
 
-The actual time taken can be either filled in manually while completing the task OR you can use the [donow addon](https://github.com/ginatrapani/todo.txt-cli/wiki/Todo.sh-Add-on-Directory#donow--activity-time-tracker). **donow** addon lets you start the task by doing **todo.sh donow <task num>** and then stop it when you are done with the task. The time taken is recorded in the task with **min:** tag and this can be repeated any number of times. I personally prefer the donow addon to track the actual time.
+The actual time taken can be either filled in manually while completing the task OR you can use the [donow addon](https://github.com/ginatrapani/todo.txt-cli/wiki/Todo.sh-Add-on-Directory#donow--activity-time-tracker). 
 
+**donow** addon lets you start the task by doing **todo.sh donow <task num>** and then stop it when you are done with the task. The time taken is recorded in the task with **min:** tag and this can be repeated any number of times. I personally prefer the donow addon to track the actual time. The **donow** addon works like below:
+
+    $ t donow 1
+    Working on: (A) design X +office +project est:45
+
+As time passes, the **donow** addon tracks the time
+
+    $ t donow 76
+    Working on: (A) design X +office +project est:45
+    [Working on: (A) design X +office +project est:45] 75 minute(s) passed
+
+When we are done with the task, we need to stop the process by pressing Ctrl-C
+
+    $ t donow 1
+    Working on: (A) design X +office +project est:45
+    [(A) design X +office +project est:45] 75 minute(s) passed^C
+    1 (A) design X +office +project est:45 min:75
+    $
+
+The actual time taken is recorded in the task now.
+
+    $ t wp ls "+office +project"
+    +office +project
+    1 (A) design X +office +project est:45 min:75
+    4 (A) design Y +office +project est:90
+    2 (B) write code for X +office +project est:30
+
+When you are done with the task, just complete it using the **do** command.
+
+    $ t do 1
+    1 x 2016-10-31 design X +office +project est:45 min:75
+    TODO: 1 marked as done.
+    x 2016-10-31 design X +office +project est:45 min:75
+    TODO: todo.txt archived.
+
+### Tracking the current status
+
+Once the task is completed, running the **todo.sh wp ls** command, uses the actual taken time for the completed tasks and updates its suggestion based on it. In our example, even though initially it showed 3 tasks can be completed in this week, since the first task overshooted its estimate, it will show only one task now.
+
+    $ t wp ls "+office +project"
+    +office +project
+    3 (A) design Y +office +project est:90
+
+### Tracking the progress of the week
+
+There are two commands to show the progress of the week. One is **summary** and other is **graph**.
+
+**summary** displays the time allocated, time completed, time left and total estimate time of all pending tasks for each task group.
+
+    $ todo.sh wp summary
+    +office +learning
+    Total time allocated: 90 mins (1.5 hrs)
+    Total time spent: 0 mins (0.0 hrs)
+    Total time left: 90 mins (1.5 hrs)
+    Total time for which tasks available: 90 mins (1.5 hrs)
+    Percent complete: 0.0%
+    +office +project
+    Total time allocated: 180 mins (3.0 hrs)
+    Total time spent: 75 mins (1.2 hrs)
+    Total time left: 105 mins (1.8 hrs)
+    Total time for which tasks available: 390 mins (6.5 hrs)
+    Percent complete: 41.7%
+    +personal +problemsolving
+    Total time allocated: 90 mins (1.5 hrs)
+    Total time spent: 0 mins (0.0 hrs)
+    Total time left: 90 mins (1.5 hrs)
+    Total time for which tasks available: 180 mins (3.0 hrs)
+    Percent complete: 0.0%
+
+**summary** can be run individually on a task group as well.
+
+    $ todo.sh wp summary "+office +project"
+    +office +project
+    Total time allocated: 180 mins (3.0 hrs)
+    Total time spent: 75 mins (1.2 hrs)
+    Total time left: 105 mins (1.8 hrs)
+    Total time for which tasks available: 390 mins (6.5 hrs)
+    Percent complete: 41.7%
+
+**graph** displays the progress in a graph for an easy visualization of the current progress.
+
+    $ todo.sh wp graph
+    +office +learning
+     0 mins (0.0 hrs)
+    ======================================= 90 mins (1.5 hrs)
+    
+    +office +project
+    ================================ 75 mins (1.2 hrs)
+    =============================================================================== 180 mins (3.0 hrs)
+    
+    +personal +problemsolving
+     0 mins (0.0 hrs)
+    ======================================= 90 mins (1.5 hrs)
