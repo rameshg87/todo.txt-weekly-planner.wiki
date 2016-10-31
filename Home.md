@@ -7,8 +7,8 @@ This is an addon for [todo.txt written by ginatrapani](https://github.com/ginatr
 The basic idea of this planning mechanism is as follows:
 
 1. Before a week begins we dedicate a certain of time for each task groups. For example, I want to spend 30 hours on projects, 5 hours of learning, 5 hours on problem solving and 5 hours on my personal projects. 
-2. As the week progresses we finish of the task in various task groups.
-3. This todo addon helps to track the current status of every task group against the allocated time and helps to suggest tasks so as to fill up the allocated time for the task group.
+2. As the week progresses, we finish off the task in various task groups.
+3. This todo addon helps to track the current status of every task group against the allocated time and helps to suggest tasks so as to fill up the allocated time for the task group. It finds out the actual time taken for each task completed, and shows how many more tasks need to completed the fill up the allocated time.
 
 We see each of the above in detail in later sections.
 
