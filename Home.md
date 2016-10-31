@@ -10,6 +10,11 @@ The basic idea of this planning mechanism is as follows:
 2. As the week progresses, we finish off the task in various task groups.
 3. This todo addon helps to track the current status of every task group against the allocated time and helps to suggest tasks so as to fill up the allocated time for the task group. It finds out the actual time taken for each task completed, and shows how many more tasks need to completed the fill up the allocated time.
 
+Two important points to note:
+
+1. Week begins on a Sunday.
+2. All estimates and actual time in allocations.conf file, todo.txt file and done.txt file are in minutes.
+
 We see each of the above in detail in later sections.
 
 ## Installing the addon
@@ -54,7 +59,7 @@ Finally all the tasks need to have an estimate, something like below:
 
 ### Define the time allocated for each task
 
-The file **~/.todo.actions.d/wp/allocations.conf** contains the allocations for each task group. Each line should be <task group>:<time allocated in minutes>. In our example, it looks like below:
+The file **~/.todo.actions.d/wp/allocations.conf** contains the allocations for each task group. This file needs to be filled up manually. Each line should be "task group":"time allocated in minutes". In our example, it looks like below:
 
     $ cat ~/.todo.actions.d/wp/allocations.conf
     +office +project:180
@@ -157,6 +162,8 @@ When you are done with the task, just complete it using the **do** command.
     TODO: 1 marked as done.
     x 2016-10-31 design X +office +project est:45 min:75
     TODO: todo.txt archived.
+
+If the task does not contain a **min:** tag, then the estimate from **est:** tag is taken for calculations.
 
 ### Tracking the current status
 
